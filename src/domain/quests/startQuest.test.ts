@@ -7,13 +7,11 @@ import { PlayerState } from "../PlayerState";
 test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
     // Arrange
     const adventurer = new Adventurer(crypto.randomUUID());
-
     const questDefinition = new QuestDefinition(crypto.randomUUID());
-
     const playerState = new PlayerState();
 
     // Act
-    startQuest(adventurer, questDefinition, playerState);
+    startQuest([adventurer], questDefinition, playerState);
 
     // Assert
     expect(playerState.activeQuests.length).toBe(1);
@@ -25,13 +23,12 @@ test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
 test("startQuest_whenAdventurerIsDuplicated_throwsError", () => {
     // Arrange
     const adventurer = new Adventurer(crypto.randomUUID());
-
     const questDefinition = new QuestDefinition(crypto.randomUUID());
-
     const playerState = new PlayerState();
 
-    const adventurers[] = 
+    const participants = [adventurer, adventurer]; // Duplicate adventurer
 
-    // Act
-    startQuest(adventurer, questDefinition, playerState);
+    // Act & Assert
+    expect(() => startQuest(participants, questDefinition, playerState)).toThrow(
+        "Duplicate adventurer detected in the participants list.");
 })
