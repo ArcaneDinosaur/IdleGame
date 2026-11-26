@@ -3,10 +3,14 @@ import { startQuest } from "./startQuest";
 import { Adventurer } from "../adventurers/Adventurer";
 import { QuestDefinition } from "./QuestDefinition";
 import { PlayerState } from "../PlayerState";
+import { AdventurerStats } from "../adventurers/AdventurerStats";
 
 test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
     // Arrange
-    const adventurer = new Adventurer(crypto.randomUUID());
+    const adventurerStats = new AdventurerStats(10, 10, 10, 10);
+    const adventurer = new Adventurer(
+        crypto.randomUUID(),
+        adventurerStats);
     const questDefinition = new QuestDefinition(crypto.randomUUID());
     const playerState = new PlayerState();
 
@@ -24,7 +28,10 @@ test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
 
 test("startQuest_whenAdventurerIsDuplicated_throwsError", () => {
     // Arrange
-    const adventurer = new Adventurer(crypto.randomUUID());
+    const adventurerStats = new AdventurerStats(10, 10, 10, 10);
+    const adventurer = new Adventurer(
+        crypto.randomUUID(),
+        adventurerStats);
     const questDefinition = new QuestDefinition(crypto.randomUUID());
     const playerState = new PlayerState();
 
@@ -40,21 +47,27 @@ test("startQuest_whenAdventurerIsDuplicated_throwsError", () => {
 test("startQuest_withMultipleAdventurers_storesAllParticipantIds",
     () => {
         // Arrange
-    const adventurer1 = new Adventurer(crypto.randomUUID());
-    const adventurer2 = new Adventurer(crypto.randomUUID());
-    const questDefinition = new QuestDefinition(crypto.randomUUID());
-    const playerState = new PlayerState();
+        const adventurerStats1 = new AdventurerStats(10, 10, 10, 10);
+        const adventurerStats2 = new AdventurerStats(10, 10, 10, 10);
+        const adventurer1 = new Adventurer(crypto.randomUUID());
+        const adventurer2 = new Adventurer(crypto.randomUUID());
+        const questDefinition = new QuestDefinition(crypto.randomUUID());
+        const playerState = new PlayerState();
 
-    const participants = 
-        [adventurer1, adventurer2];
+        const participants = 
+            [adventurer1, adventurer2];
 
-    // Act
-    startQuest(participants, questDefinition, playerState);
+        // Act
+        startQuest(participants, questDefinition, playerState);
 
-    // Assert
-    expect(playerState.activeQuests.length).toBe(1);
-    expect(playerState.activeQuests[0].adventurerIds).toContain(
-        adventurer1.id);
-    expect(playerState.activeQuests[0].adventurerIds).toContain(
-        adventurer2.id);
+        // Assert
+        expect(playerState.activeQuests.length).toBe(1);
+        expect(playerState.activeQuests[0].adventurerIds).toContain(
+            adventurer1.id);
+        expect(playerState.activeQuests[0].adventurerIds).toContain(
+            adventurer2.id);
+})
+
+test("startQuest_snapshotsParticipantCapabilities", () => {
+    // Arrange
 })

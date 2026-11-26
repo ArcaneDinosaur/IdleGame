@@ -12,10 +12,13 @@ export function startQuest(
     const adventurerIds = adventurers.map(a => a.id);
     const uniqueAdventurerIds = new Set(adventurerIds);
     if (uniqueAdventurerIds.size !== adventurerIds.length) {
-        throw new Error("Duplicate adventurer detected in the participants list.");
+        throw new Error(
+            "Duplicate adventurer detected in the participants list.");
     }
 
-    const activeQuest = new ActiveQuest(questDefinition.id, adventurerIds);
+    const activeQuest = new ActiveQuest(
+        questDefinition.id,
+        adventurerIds);
 
     playerState.activeQuests.push(activeQuest);
 }
