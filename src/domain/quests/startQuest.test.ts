@@ -9,31 +9,21 @@ import { calculateCapability } from "../adventurers/calculateCapability";
 
 test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
     // Arrange
-    const adventurerStats = new AdventurerStats(10, 10, 10, 10);
-    const adventurer = new Adventurer(
-        crypto.randomUUID(),
-        adventurerStats);
-
-    const capabilityDefinitions = [
-        new CapabilityDefinition(
-            "combat",
-            0.25,
-            0,
-            0.5,
-            0.25
-        )
-    ];
-
-    const questDefinition = new QuestDefinition(crypto.randomUUID());
-    
-    const playerState = new PlayerState();
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange();
 
     // Act
     startQuest(
-        [adventurer],
+        participants,
         questDefinition,
         playerState,
-        capabilityDefinitions
+        capabilityDefinitions,
+        currentTime
     );
 
     // Assert
@@ -41,96 +31,133 @@ test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
     expect(playerState.activeQuests[0].questDefinitionId).toBe(
         questDefinition.id);
     expect(playerState.activeQuests[0].adventurerIds).toContain(
-        adventurer.id);
-
+        participants[0].id);
 })
 
 test("startQuest_whenAdventurerIsDuplicated_throwsError", () => {
     // Arrange
-    const adventurerStats = new AdventurerStats(10, 10, 10, 10);
-    const adventurer = new Adventurer(
-        crypto.randomUUID(),
-        adventurerStats);
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange();
 
-    const capabilityDefinitions = [
-        new CapabilityDefinition(
-            "combat",
-            0.25,
-            0,
-            0.5,
-            0.25
-        )
-    ];
-    
-    const questDefinition = new QuestDefinition(crypto.randomUUID());
-    
-    const playerState = new PlayerState();
-
-    const participants = 
-        [adventurer, adventurer]; // Duplicate adventurer
+    const dupedParticipants = 
+        [participants[0],
+         participants[0]]; // Duplicate adventurer
 
     // Act & Assert
     expect(() => startQuest(
-        participants,
+        dupedParticipants,
         questDefinition,
         playerState,
-        capabilityDefinitions)).toThrow(
-            "Duplicate adventurer detected in the participants list.");
+        capabilityDefinitions,
+        currentTime
+    )).toThrow(
+        "Duplicate adventurer detected in the participants list.");
 })
 
 test("startQuest_withMultipleAdventurers_storesAllParticipantIds",
     () => {
-        // Arrange
-        const adventurerStats1 = new AdventurerStats(10, 10, 10, 10);
-        const adventurerStats2 = new AdventurerStats(10, 10, 10, 10);
-        
-        const adventurer1 = new Adventurer(
-            crypto.randomUUID(),
-            adventurerStats1);
-        const adventurer2 = new Adventurer(
-            crypto.randomUUID(),
-            adventurerStats2);
+    // Arrange
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange(2);
 
-        const capabilityDefinitions = [
-            new CapabilityDefinition(
-                "combat",
-                0.25,
-                0,
-                0.5,
-                0.25
-            )
-        ];
-        
-        const questDefinition = new QuestDefinition(
-            crypto.randomUUID());
-        
-        const playerState = new PlayerState();
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
 
-        const participants = 
-            [adventurer1, adventurer2];
-
-        // Act
-        startQuest(
-            participants,
-            questDefinition,
-            playerState,
-            capabilityDefinitions
-        );
-
-        // Assert
-        expect(playerState.activeQuests.length).toBe(1);
-        expect(playerState.activeQuests[0].adventurerIds).toContain(
-            adventurer1.id);
-        expect(playerState.activeQuests[0].adventurerIds).toContain(
-            adventurer2.id);
+    // Assert
+    expect(playerState.activeQuests.length).toBe(1);
+    expect(playerState.activeQuests[0].adventurerIds)
+        .toContain(participants[0].id);
+    expect(playerState.activeQuests[0].adventurerIds)
+        .toContain(participants[1].id);
 })
 
 test("startQuest_snapshotsParticipantCapabilities", () => {
     // Arrange
-    const adventurerStats = new AdventurerStats(10, 20, 30, 40);
-    const adventurer = new Adventurer(
-        crypto.randomUUID(),
-        adventurerStats);
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        expectedCombat,
+        currentTime
+    } = setupArrange();
+
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    // Assert
+    expect(playerState.activeQuests[0].capabilitySnapshots.length)
+        .toBe(1);
+    expect(playerState.activeQuests[0].capabilitySnapshots[0]
+        .adventurerId).toBe(participants[0].id);
+    expect(playerState.activeQuests[0].capabilitySnapshots[0]
+        .capabilities["combat"]).toBe(expectedCombat);
+})
+
+test("startQuest_recordsStartedAt", () => {
+    // Arrange
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        expectedCombat,
+        currentTime
+    } = setupArrange();
+
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    // Assert
+    expect(playerState.activeQuests[0].startedAt).toBe(
+        currentTime
+    )
+})
+
+
+
+
+// Helper function to set up the Arrange phase for tests
+function setupArrange(adventurers: number = 1): ArrangeObject {        
+    const participants = [];
+    for (let i = 0; i < adventurers; i++) {
+        const adventurerStats = new AdventurerStats(
+            10, 20, 30, 40
+        );
+ 
+        const adventurer = new Adventurer(
+            crypto.randomUUID(),
+            adventurerStats);
+        participants.push(adventurer);
+    }
 
     const capabilityDefinitions = [
         new CapabilityDefinition(
@@ -143,7 +170,7 @@ test("startQuest_snapshotsParticipantCapabilities", () => {
     ];
     
     const expectedCombat = calculateCapability(
-        adventurerStats,
+        participants[0].stats,
         capabilityDefinitions[0]
     );
 
@@ -151,20 +178,28 @@ test("startQuest_snapshotsParticipantCapabilities", () => {
         crypto.randomUUID());
     
     const playerState = new PlayerState();
+        
+    // 1. Construct specific date using components (Month is 0-indexed)
+    const specificDate = new Date(2026, 10, 28, 14, 30, 0); // Nov 28, 2026, 14:30:00
 
-    // Act
-    startQuest(
-        [adventurer],
+    // 2. Get millisecond timestamp
+    const currentTime = specificDate.getTime();
+
+    return {
+        participants,
+        capabilityDefinitions,
+        expectedCombat,
         questDefinition,
         playerState,
-        capabilityDefinitions
-    );
+        currentTime
+    };
+}
 
-    // Assert
-    expect(playerState.activeQuests[0].capabilitySnapshots.length)
-        .toBe(1);
-    expect(playerState.activeQuests[0].capabilitySnapshots[0]
-        .adventurerId).toBe(adventurer.id);
-    expect(playerState.activeQuests[0].capabilitySnapshots[0]
-        .capabilities["combat"]).toBe(expectedCombat);
-})
+type ArrangeObject = {
+    participants: Adventurer[];
+    capabilityDefinitions: CapabilityDefinition[];
+    expectedCombat: number;
+    questDefinition: QuestDefinition;
+    playerState: PlayerState;
+    currentTime: number;
+}

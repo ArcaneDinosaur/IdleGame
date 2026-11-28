@@ -10,7 +10,8 @@ export function startQuest(
     adventurers: Adventurer[],
     questDefinition: QuestDefinition,
     playerState: PlayerState,
-    capabilityDefinitions: CapabilityDefinition[]): void {
+    capabilityDefinitions: CapabilityDefinition[],
+    currentTime: number): void {
 
     // Check for duplicate adventurers
     const adventurerIds = adventurers.map(a => a.id);
@@ -45,7 +46,8 @@ export function startQuest(
     const activeQuest = new ActiveQuest(
         questDefinition.id,
         adventurerIds,
-        snapshots
+        snapshots,
+        currentTime
     );
 
     playerState.activeQuests.push(activeQuest);

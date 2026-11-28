@@ -4,14 +4,17 @@ export class ActiveQuest {
     questDefinitionId: string;
     adventurerIds: string[];
     capabilitySnapshots: CapabilitySnapshot[];
+    startedAt: number;
 
     constructor(
         questDefinitionId: string,
         adventurerIds: string[],
-        capabilitySnapshots: CapabilitySnapshot[]
+        capabilitySnapshots: CapabilitySnapshot[],
+        startedAt: number
     ) {
         this.questDefinitionId = questDefinitionId;
         this.adventurerIds = adventurerIds;
         this.capabilitySnapshots = capabilitySnapshots;
+        this.startedAt = startedAt;
     }
 }
