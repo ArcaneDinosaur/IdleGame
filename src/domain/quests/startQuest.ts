@@ -2,11 +2,15 @@ import { Adventurer } from "../adventurers/Adventurer";
 import { QuestDefinition } from "./QuestDefinition";
 import { PlayerState } from "../PlayerState";
 import { ActiveQuest } from "./ActiveQuest";
+import type { CapabilityDefinition } from "../adventurers/CapabilityDefinition";
+import { calculateCapability } from "../adventurers/calculateCapability";
+import { CapabilitySnapshot } from "./CapabilitySnapshot";
 
 export function startQuest(
     adventurers: Adventurer[],
     questDefinition: QuestDefinition,
-    playerState: PlayerState): void {
+    playerState: PlayerState,
+    capabilityDefinitions: CapabilityDefinition[]): void {
 
     // Check for duplicate adventurers
     const adventurerIds = adventurers.map(a => a.id);
@@ -16,9 +20,33 @@ export function startQuest(
             "Duplicate adventurer detected in the participants list.");
     }
 
+    const snapshots = new Array<CapabilitySnapshot>();
+
+    for (const adventurer of adventurers){
+        const capabilities: Record<string, number> = {};
+        for (const capabilityDefinition of capabilityDefinitions) {
+            const capabilityValue = calculateCapability(
+                adventurer.stats,
+                capabilityDefinition
+            );
+
+            capabilities[capabilityDefinition.id] =
+                capabilityValue;
+        }
+
+        const capabilitySnapshot = new CapabilitySnapshot(
+            adventurer.id,
+            capabilities
+        );
+
+        snapshots.push(capabilitySnapshot);
+    }
+
     const activeQuest = new ActiveQuest(
         questDefinition.id,
-        adventurerIds);
+        adventurerIds,
+        snapshots
+    );
 
     playerState.activeQuests.push(activeQuest);
 }
