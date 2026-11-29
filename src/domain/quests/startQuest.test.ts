@@ -142,6 +142,34 @@ test("startQuest_recordsStartedAt", () => {
     )
 })
 
+test("startQuest_recordsCompletesAtFromQuestDuration", () => {
+    // Arrange
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange();
+
+    const expectedCompletesAt =
+        currentTime + questDefinition.durationMs;
+
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    // Assert
+    expect(playerState.activeQuests[0].completesAt).toBe(
+        expectedCompletesAt
+    );
+})
+
 
 
 
@@ -174,8 +202,11 @@ function setupArrange(adventurers: number = 1): ArrangeObject {
         capabilityDefinitions[0]
     );
 
+    const questDurationMs = 300000; // 5 minutes in milliseconds
     const questDefinition = new QuestDefinition(
-        crypto.randomUUID());
+        crypto.randomUUID(),
+        questDurationMs
+    );
     
     const playerState = new PlayerState();
         
@@ -191,7 +222,8 @@ function setupArrange(adventurers: number = 1): ArrangeObject {
         expectedCombat,
         questDefinition,
         playerState,
-        currentTime
+        currentTime,
+        questDurationMs
     };
 }
 
@@ -202,4 +234,5 @@ type ArrangeObject = {
     questDefinition: QuestDefinition;
     playerState: PlayerState;
     currentTime: number;
+    questDurationMs: number;
 }

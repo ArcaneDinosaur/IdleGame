@@ -43,11 +43,14 @@ export function startQuest(
         snapshots.push(capabilitySnapshot);
     }
 
+    const completesAt = currentTime + questDefinition.durationMs;
+
     const activeQuest = new ActiveQuest(
         questDefinition.id,
         adventurerIds,
         snapshots,
-        currentTime
+        currentTime,
+        completesAt
     );
 
     playerState.activeQuests.push(activeQuest);
