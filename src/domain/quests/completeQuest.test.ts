@@ -6,55 +6,14 @@ import { PlayerState } from "../PlayerState";
 import { QuestDefinition } from "./QuestDefinition";
 import { startQuest } from "./startQuest";
 import { completeQuest } from "./completeQuest";
+import type { QuestInstance } from "./QuestInstance";
 
 test("completeQuest_whenQuestIsNotReady_throwsError", () => {
-    // Arrange     
-    const participants = [];
-    const numberOfAdventurers = 1
-    for (let i = 0; i < numberOfAdventurers; i++) {
-        const adventurerStats = new AdventurerStats(
-            10, 20, 30, 40
-        );
- 
-        const adventurer = new Adventurer(
-            crypto.randomUUID(),
-            adventurerStats);
-        participants.push(adventurer);
-    }
-
-    const capabilityDefinitions = [
-        new CapabilityDefinition(
-            "combat",
-            0.25,
-            0,
-            0.5,
-            0.25
-        )
-    ];
-
-    const questDurationMs = 300000; // 5 minutes in milliseconds
-    const questDefinition = new QuestDefinition(
-        crypto.randomUUID(),
-        questDurationMs
-    );
-    
-    const playerState = new PlayerState();
-        
-    // 1. Construct specific date using components (Month is 0-indexed)
-    const specificDate = new Date(2026, 10, 28, 14, 30, 0); // Nov 28, 2026, 14:30:00
-
-    // 2. Get millisecond timestamp
-    const currentTime = specificDate.getTime();
-
-    startQuest(
-        participants,
-        questDefinition,
+    // Arrange
+    const {
         playerState,
-        capabilityDefinitions,
-        currentTime
-    );
-
-    const activeQuest = playerState.activeQuests[0];
+        activeQuest
+    } = setupArrange(1);
 
     const earlyCompletionTime = activeQuest.completesAt - 1;
 
@@ -72,11 +31,10 @@ test("completeQuest_whenQuestIsNotReady_throwsError", () => {
 test("completeQuest_whenQuestIsNotActive_throwsError", () => {
     // Arrange  
     const {
-        playerState: playerState,
-
+        playerState,
+        activeQuest
     } = setupArrange(1);
 
-    const activeQuest = playerState.activeQuests[0];
     playerState.activeQuests.pop();
 
     const completionTime = activeQuest.completesAt + 1;
@@ -96,7 +54,25 @@ test("completeQuest_whenQuestIsNotActive_throwsError", () => {
 
 test("completeQuest_whenQuestIsReady_movesQuestToCompleted", () => {
     // Arrange
+    const {
+        playerState,
+        activeQuest
+    } = setupArrange(1);
 
+    const completionTime = activeQuest.completesAt + 1;
+
+    // Act
+    completeQuest(
+        playerState,
+        activeQuest,
+        completionTime
+    );
+
+    // Assert
+    expect(playerState.activeQuests.length).toBe(0);
+    expect(playerState.completedQuests.length).toBe(1);
+    expect(playerState.completedQuests).toContain(
+        activeQuest);
 })
 
 
@@ -141,6 +117,16 @@ function setupArrange(adventurers: number = 1): ArrangeObject {
 
     // 2. Get millisecond timestamp
     const currentTime = specificDate.getTime();
+    
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    const activeQuest = playerState.activeQuests[0];
 
     return {
         participants,
@@ -148,7 +134,8 @@ function setupArrange(adventurers: number = 1): ArrangeObject {
         questDefinition,
         playerState,
         currentTime,
-        questDurationMs
+        questDurationMs,
+        activeQuest
     };
 }
 
@@ -159,4 +146,5 @@ type ArrangeObject = {
     playerState: PlayerState;
     currentTime: number;
     questDurationMs: number;
+    activeQuest: QuestInstance;
 }

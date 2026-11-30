@@ -19,4 +19,9 @@ export function completeQuest(
             "Quest cannot be completed before its completion time."
         );
     }
+
+    playerState.activeQuests =
+        playerState.activeQuests.filter(
+            (quest) => quest !== activeQuest);
+    playerState.completedQuests.push(activeQuest);
 }
