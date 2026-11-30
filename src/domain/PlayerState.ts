@@ -1,5 +1,6 @@
-import { ActiveQuest } from "./quests/ActiveQuest";
+import { QuestInstance } from "./quests/QuestInstance";
 
 export class PlayerState {
-    activeQuests: ActiveQuest[] = [];
+    activeQuests: QuestInstance[] = [];
+    completedQuests: QuestInstance[] = [];
 }

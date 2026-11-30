@@ -1,7 +1,7 @@
 import { Adventurer } from "../adventurers/Adventurer";
 import { QuestDefinition } from "./QuestDefinition";
 import { PlayerState } from "../PlayerState";
-import { ActiveQuest } from "./ActiveQuest";
+import { QuestInstance } from "./QuestInstance";
 import type { CapabilityDefinition } from "../adventurers/CapabilityDefinition";
 import { calculateCapability } from "../adventurers/calculateCapability";
 import { CapabilitySnapshot } from "./CapabilitySnapshot";
@@ -45,7 +45,7 @@ export function startQuest(
 
     const completesAt = currentTime + questDefinition.durationMs;
 
-    const activeQuest = new ActiveQuest(
+    const activeQuest = new QuestInstance(
         questDefinition.id,
         adventurerIds,
         snapshots,
