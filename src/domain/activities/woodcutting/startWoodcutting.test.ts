@@ -1,4 +1,4 @@
-import { test } from "vitest";
+import { expect, test } from "vitest";
 import { PlayerState } from "../../PlayerState";
 
 test("startWoodcutting_whenTreeIsAvailable_createsActiveAction",
@@ -14,4 +14,9 @@ test("startWoodcutting_whenTreeIsAvailable_createsActiveAction",
 
     // Act
     startWoodcutting(playerState, treeDefinition, currentTime);
+
+    // Assert
+    expect(playerState.activeWoodcuttingAction).toBeDefined();
+    expect(playerState.activeWoodcuttingAction.treeDefinitionId)
+        .toBe(treeDefinition.id);
 })
