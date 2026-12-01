@@ -37,7 +37,7 @@ export function completeQuest(
 
     activeQuest.questOutcome = allRequirementsMet
         ? QuestOutcome.Success
-        : QuestOutcome.Failure;
+        : QuestOutcome.Failure ;
 
     playerState.activeQuests =
         playerState.activeQuests.filter(

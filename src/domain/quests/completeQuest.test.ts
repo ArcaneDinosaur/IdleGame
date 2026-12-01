@@ -123,6 +123,52 @@ test("completeQuest_whenCapabilityRequirementIsMet_setsOutcomeToSuccess", () => 
     expect(playerState.completedQuests[0].questOutcome).toBe(QuestOutcome.Success);
 })
 
+test ("completeQuest_whenCapabilityRequirementIsNotMet_setsOutcomeToFailure", () => {
+    // Arrange
+    const numberOfAdventurers = 1;
+    const adventurerStats = new AdventurerStats(10, 20, 30, 40);
+    const capabilityDefinition = new CapabilityDefinition(
+            "combat",
+            0.25,
+            0,
+            0.5,
+            0.25
+        );
+
+    const expectedCombat = calculateCapability(
+        adventurerStats,
+        capabilityDefinition
+    );
+
+    const requiredCombat = expectedCombat + 1;
+    const combatRequirement = new CapabilityRequirementDefinition(
+        "combat",
+        requiredCombat
+    );
+
+    const {
+        playerState,
+        activeQuest
+    } = setupArrange(
+        numberOfAdventurers,
+        adventurerStats,
+        capabilityDefinition,
+        [combatRequirement]
+    );
+
+    // Act
+    const completionTime = activeQuest.completesAt + 1;
+
+    completeQuest(
+        playerState,
+        activeQuest,
+        completionTime
+    );
+
+    // Assert
+    expect(playerState.completedQuests[0].questOutcome).toBe(QuestOutcome.Failure);
+})
+
 
 
 

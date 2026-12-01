@@ -73,7 +73,7 @@
   <p>Required Combat: { combatRequirement.requiredValue }</p>
   <button onclick={handleCompleteQuest}>Complete Quest</button>
   {#if visibleQuestOutcome === undefined}
-    <p>"Outcome: Not complete"</p>
+    <p>Outcome: Not complete</p>
   {:else}
     <p>Outcome: { visibleQuestOutcome === QuestOutcome.Success ? "Success" : "Failure" }</p>
   {/if}
