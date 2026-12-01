@@ -7,6 +7,9 @@ import { QuestDefinition } from "./QuestDefinition";
 import { startQuest } from "./startQuest";
 import { completeQuest } from "./completeQuest";
 import type { QuestInstance } from "./QuestInstance";
+import { CapabilityRequirementDefinition } from "./CapabilityRequirementDefinition";
+import { calculateCapability } from "../adventurers/calculateCapability";
+import { QuestOutcome } from "./QuestOutcome";
 
 test("completeQuest_whenQuestIsNotReady_throwsError", () => {
     // Arrange
@@ -75,39 +78,92 @@ test("completeQuest_whenQuestIsReady_movesQuestToCompleted", () => {
         activeQuest);
 })
 
+test("completeQuest_whenCapabilityRequirementIsMet_setsOutcomeToSuccess", () => {
+    // Arrange
+    const numberOfAdventurers = 1;
+    const adventurerStats = new AdventurerStats(10, 20, 30, 40);
+    const capabilityDefinition = new CapabilityDefinition(
+            "combat",
+            0.25,
+            0,
+            0.5,
+            0.25
+        );
+
+    const expectedCombat = calculateCapability(
+        adventurerStats,
+        capabilityDefinition
+    );
+
+    const combatRequirement = new CapabilityRequirementDefinition(
+        "combat",
+        expectedCombat
+    );
+
+    const {
+        playerState,
+        activeQuest
+    } = setupArrange(
+            numberOfAdventurers,
+            adventurerStats,
+            capabilityDefinition,
+            [combatRequirement]
+        );
+
+    // Act
+    const currentTime = activeQuest.completesAt + 1;
+
+    completeQuest(
+        playerState,
+        activeQuest,
+        currentTime
+    )
+
+    // Assert
+    expect(playerState.completedQuests[0].questOutcome).toBe(QuestOutcome.Success);
+})
+
 
 
 
 
 
 // Helper function to set up the Arrange phase for tests
-function setupArrange(adventurers: number = 1): ArrangeObject {        
-    const participants = [];
-    for (let i = 0; i < adventurers; i++) {
-        const adventurerStats = new AdventurerStats(
-            10, 20, 30, 40
-        );
- 
-        const adventurer = new Adventurer(
-            crypto.randomUUID(),
-            adventurerStats);
-        participants.push(adventurer);
-    }
-
-    const capabilityDefinitions = [
+function setupArrange(
+    adventurers: number = 1,
+    adventurerStats: AdventurerStats =
+        new AdventurerStats(
+            10,
+            20,
+            30,
+            40
+        ),
+    capabilityDefinition: CapabilityDefinition =
         new CapabilityDefinition(
             "combat",
             0.25,
             0,
             0.5,
             0.25
-        )
-    ];
+        ),
+    capabilityRequirements: CapabilityRequirementDefinition[] = []
+): ArrangeObject {        
+    const participants = [];
+    for (let i = 0; i < adventurers; i++) { 
+        const adventurer = new Adventurer(
+            crypto.randomUUID(),
+            adventurerStats);
+        participants.push(adventurer);
+    }
+
+    const capabilityDefinitions = [capabilityDefinition];
 
     const questDurationMs = 300000; // 5 minutes in milliseconds
+
     const questDefinition = new QuestDefinition(
         crypto.randomUUID(),
-        questDurationMs
+        questDurationMs,
+        capabilityRequirements
     );
     
     const playerState = new PlayerState();

@@ -5,6 +5,7 @@ import { QuestInstance } from "./QuestInstance";
 import type { CapabilityDefinition } from "../adventurers/CapabilityDefinition";
 import { calculateCapability } from "../adventurers/calculateCapability";
 import { CapabilitySnapshot } from "./CapabilitySnapshot";
+import { CapabilityRequirementDefinition } from "./CapabilityRequirementDefinition";
 
 export function startQuest(
     adventurers: Adventurer[],
@@ -21,8 +22,17 @@ export function startQuest(
             "Duplicate adventurer detected in the participants list.");
     }
 
+    // Create a snapshot of the requirements at quest start
+    const requirements = new Array<CapabilityRequirementDefinition>();
+    for (const requirement of questDefinition.capabilityRequirements){
+        requirements.push(new CapabilityRequirementDefinition (
+            requirement.capabilityId,
+            requirement.requiredValue
+        ));
+    }
+    
+    // Create a snapshot of each adventurer's capabilities
     const snapshots = new Array<CapabilitySnapshot>();
-
     for (const adventurer of adventurers){
         const capabilities: Record<string, number> = {};
         for (const capabilityDefinition of capabilityDefinitions) {
@@ -48,6 +58,7 @@ export function startQuest(
     const activeQuest = new QuestInstance(
         questDefinition.id,
         adventurerIds,
+        requirements,
         snapshots,
         currentTime,
         completesAt

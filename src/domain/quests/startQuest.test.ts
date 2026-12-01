@@ -6,6 +6,7 @@ import { PlayerState } from "../PlayerState";
 import { AdventurerStats } from "../adventurers/AdventurerStats";
 import { CapabilityDefinition } from "../adventurers/CapabilityDefinition";
 import { calculateCapability } from "../adventurers/calculateCapability";
+import type { CapabilityRequirementDefinition } from "./CapabilityRequirementDefinition";
 
 test("startQuest_whenQuestIsValid_createsActiveQuest", () => {
     // Arrange
@@ -203,9 +204,11 @@ function setupArrange(adventurers: number = 1): ArrangeObject {
     );
 
     const questDurationMs = 300000; // 5 minutes in milliseconds
+    const capabilityRequirements: CapabilityRequirementDefinition[] = []
     const questDefinition = new QuestDefinition(
         crypto.randomUUID(),
-        questDurationMs
+        questDurationMs,
+        capabilityRequirements
     );
     
     const playerState = new PlayerState();
