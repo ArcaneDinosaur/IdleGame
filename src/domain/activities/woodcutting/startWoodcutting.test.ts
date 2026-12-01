@@ -1,22 +1,28 @@
 import { expect, test } from "vitest";
 import { PlayerState } from "../../PlayerState";
+import { startWoodcutting } from "./startWoodcutting";
+import { TreeDefinition } from "./TreeDefinition";
 
 test("startWoodcutting_whenTreeIsAvailable_createsActiveAction",
     () => {
     // Arrange
-    const treeDefinition = { id: "oak" };
+    const treeDefinition = new TreeDefinition(
+        "oak"
+    );
     const playerState = new PlayerState();
-    // 1. Construct specific date using components (Month is 0-indexed)
-    const specificDate = new Date(2026, 10, 28, 14, 30, 0); // Nov 28, 2026, 14:30:00
-
-    // 2. Get millisecond timestamp
-    const currentTime = specificDate.getTime();
 
     // Act
-    startWoodcutting(playerState, treeDefinition, currentTime);
+    startWoodcutting(playerState, treeDefinition);
+
+    const activeAction = playerState.activeWoodcuttingAction;
+    if (activeAction === undefined) {
+        throw new Error(
+            "Expected activeWoodcuttingAction to be defined after " +
+            "starting woodcutting."
+        )
+    }
 
     // Assert
-    expect(playerState.activeWoodcuttingAction).toBeDefined();
-    expect(playerState.activeWoodcuttingAction.treeDefinitionId)
+    expect(activeAction.treeDefinitionId)
         .toBe(treeDefinition.id);
 })
