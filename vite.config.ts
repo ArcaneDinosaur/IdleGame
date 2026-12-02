@@ -13,4 +13,8 @@ export default defineConfig({
             ignored: ['**/.vs/**'],
         },
     },
+    test: {
+        environment: 'jsdom',
+        setupFiles: './vitest-setup.ts'
+    }
 })

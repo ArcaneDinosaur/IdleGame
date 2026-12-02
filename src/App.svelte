@@ -1,4 +1,5 @@
 <script>
+    import ActivitiesScreen from './screens/ActivitiesScreen.svelte';
 </script>
 
-<h1>Idle Game</h1>
+<ActivitiesScreen />
