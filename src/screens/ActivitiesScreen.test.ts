@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest'
+import { render, screen } from '@testing-library/svelte'
+import ActivitiesScreen from './ActivitiesScreen.svelte'
+import { TreeDefinition }
+    from '../domain/activities/woodcutting/TreeDefinition'
+
+test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
+    // Arrange & Act
+    render(ActivitiesScreen);
+
+    // Assert
+    expect(
+        screen.getByRole(
+            "heading",
+            { name: "Woodcutting" }
+        )
+    ).toBeInTheDocument();
+});
+
+test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition("oak");
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition]
+    });
+    
+    // Assert
+});

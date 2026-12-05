@@ -124,3 +124,89 @@ test("App_whenGuildNavigationIsSelected_showsGuildScreen", async () => {
         )
     ).toBeInTheDocument();
 });
+
+test("App_whenLoaded_marksActivitiesNavigationAsSelected", () => {
+    // Arrange & Act
+    render(App);
+
+    const activitiesButton = screen.getByRole(
+        "button",
+        { name: "Activities" }
+    );
+
+    // Assert
+    expect(
+        activitiesButton
+    ).toHaveAttribute(
+        "aria-pressed", "true"
+    );
+});
+
+test("App_whenQuestsNavigationIsSelected_updatesSelectedNavigationState", async () => {
+    // Arrange
+    const user = userEvent.setup();
+    render(App);
+
+    const activitiesButton = screen.getByRole(
+        "button",
+        { name: "Activities" }
+    );
+
+    const questsButton = screen.getByRole(
+        "button",
+        { name: "Quests" }
+    );
+
+    // Act
+    await user.click(questsButton);
+
+    // Assert
+    expect(
+        activitiesButton
+    ).toHaveAttribute(
+        "aria-pressed", "false"
+    );
+
+    expect(
+        questsButton
+    ).toHaveAttribute(
+        "aria-pressed", "true"
+    );
+});
+
+test("App_whenGuildNavigationIsSelected_updatesSelectedNavigationState", async () => {
+    // Arrange
+    const user = userEvent.setup();
+    render(App);
+
+    const activitiesButton = screen.getByRole(
+        "button",
+        { name: "Activities" }
+    );
+
+    const guildButton = screen.getByRole(
+        "button",
+        { name: "Guild" }
+    );
+
+    const questsButton = screen.getByRole(
+        "button",
+        { name: "Quests" }
+    );
+
+    // Act
+    await user.click(guildButton);
+
+    // Assert
+    expect(
+        activitiesButton
+    ).toHaveAttribute(
+        "aria-pressed", "false"
+    );
+
+    expect(
+        guildButton
+    ).toHaveAttribute(
+        "aria-pressed", "true"
+    );
+});
