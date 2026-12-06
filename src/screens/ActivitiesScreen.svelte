@@ -29,6 +29,10 @@
                 playerState,
                 treeDefinition
             )}
+            disabled={
+                playerState.activeWoodcuttingAction?.treeDefinitionId
+                    === treeDefinition.id
+            }
         >
             Start Cutting
         </button>

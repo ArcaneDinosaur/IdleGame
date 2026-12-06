@@ -105,4 +105,25 @@ test("ActivitiesScreen_whenWoodcuttingIsActive_showsActiveTree", () => {
             { name: "Cutting Oak" }
         )
     ).toBeInTheDocument();
-})
+});
+
+test("ActivitiesScreen_whenTreeIsBeingCut_disablesStartButton", () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition("oak", "Oak");
+    const playerState = new PlayerState();
+
+    startWoodcutting(playerState, treeDefinition);
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        playerState: playerState
+    });
+
+    // Assert
+    const startButton = screen.getByRole(
+        "button",
+        { name: "Start Cutting" }
+    );
+    expect(startButton).toBeDisabled();
+});
