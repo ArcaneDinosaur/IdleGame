@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/svelte'
 import ActivitiesScreen from './ActivitiesScreen.svelte'
 import { TreeDefinition }
     from '../domain/activities/woodcutting/TreeDefinition'
+import { PlayerState } from '../domain/PlayerState'
+import userEvent from '@testing-library/user-event'
 
 test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
     // Arrange & Act
@@ -20,10 +22,12 @@ test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
 test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
     // Arrange
     const treeDefinition = new TreeDefinition("oak", "Oak");
+    const playerState = new PlayerState();
 
     // Act
     render(ActivitiesScreen, {
-        treeDefinitions: [treeDefinition]
+        treeDefinitions: [treeDefinition],
+        playerState: playerState
     });
     
     // Assert
@@ -38,10 +42,12 @@ test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
 test("ActivitiesScreen_whenTreeIsAvailable_showsStartButton", () => {
     // Arrange
     const treeDefinition = new TreeDefinition("oak", "Oak");
+    const playerState = new PlayerState();
 
     // Act
     render(ActivitiesScreen, {
-        treeDefinitions: [treeDefinition]
+        treeDefinitions: [treeDefinition],
+        playerState: playerState
     });
 
     // Assert
@@ -52,3 +58,28 @@ test("ActivitiesScreen_whenTreeIsAvailable_showsStartButton", () => {
         )
     ).toBeInTheDocument();
 })
+
+test("ActivitiesScreen_whenStartCuttingIsClicked_startsWoodcutting", async () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition("oak", "Oak");
+    const playerState = new PlayerState();
+    const user = userEvent.setup();
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        playerState: playerState
+    });
+
+    const startButton = screen.getByRole(
+        "button",
+        { name: "Start Cutting" }
+    );
+
+    await user.click(startButton);
+
+    // Assert
+    expect(
+        playerState.activeWoodcuttingAction?.treeDefinitionId
+    ).toBe(treeDefinition.id);
+});
