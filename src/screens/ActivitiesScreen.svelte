@@ -5,14 +5,19 @@
     import type { PlayerState } from '../domain/PlayerState';
 
     type Props = {
-        treeDefinitions: TreeDefinition[];
+        treeDefinitions?: TreeDefinition[];
         playerState: PlayerState;
     };
 
     let {
-        treeDefinitions,
+        treeDefinitions = [],
         playerState
     }: Props = $props();
+
+    let activeTreeDefinition = $derived(
+        treeDefinitions.find(td =>
+        td.id === playerState.activeWoodcuttingAction?.treeDefinitionId
+    ));
 </script>
 
 <h1>Activities</h1>
@@ -28,3 +33,6 @@
             Start Cutting
         </button>
     {/each}
+    {#if activeTreeDefinition}
+        <h3>Cutting {activeTreeDefinition.name}</h3>
+    {/if}

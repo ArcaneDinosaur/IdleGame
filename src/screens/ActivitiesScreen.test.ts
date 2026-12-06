@@ -5,6 +5,7 @@ import { TreeDefinition }
     from '../domain/activities/woodcutting/TreeDefinition'
 import { PlayerState } from '../domain/PlayerState'
 import userEvent from '@testing-library/user-event'
+import { startWoodcutting } from '../domain/activities/woodcutting/startWoodcutting'
 
 test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
     // Arrange & Act
@@ -83,3 +84,25 @@ test("ActivitiesScreen_whenStartCuttingIsClicked_startsWoodcutting", async () =>
         playerState.activeWoodcuttingAction?.treeDefinitionId
     ).toBe(treeDefinition.id);
 });
+
+test("ActivitiesScreen_whenWoodcuttingIsActive_showsActiveTree", () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition("oak", "Oak");
+    const playerState = new PlayerState();
+
+    startWoodcutting(playerState, treeDefinition);
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        playerState: playerState
+    });
+
+    // Assert
+    expect(
+        screen.getByRole(
+            "heading",
+            { name: "Cutting Oak" }
+        )
+    ).toBeInTheDocument();
+})
