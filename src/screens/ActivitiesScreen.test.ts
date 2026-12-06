@@ -34,3 +34,21 @@ test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
         )
     ).toBeInTheDocument();
 });
+
+test("ActivitiesScreen_whenTreeIsAvailable_showsStartButton", () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition("oak", "Oak");
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition]
+    });
+
+    // Assert
+    expect(
+        screen.getByRole(
+            "button",
+            { name: "Start Cutting" }
+        )
+    ).toBeInTheDocument();
+})
