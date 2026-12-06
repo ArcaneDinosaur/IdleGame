@@ -19,7 +19,7 @@ test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
 
 test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
     // Arrange
-    const treeDefinition = new TreeDefinition("oak");
+    const treeDefinition = new TreeDefinition("oak", "Oak");
 
     // Act
     render(ActivitiesScreen, {
@@ -27,4 +27,10 @@ test("ActivitiesScreen_whenWoodcuttingIsAvailable_showsOakTree", () => {
     });
     
     // Assert
+    expect(
+        screen.getByRole(
+            "heading",
+            { name: "Oak" }
+        )
+    ).toBeInTheDocument();
 });

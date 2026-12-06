@@ -7,7 +7,8 @@ test("startWoodcutting_whenTreeIsAvailable_createsActiveAction",
     () => {
     // Arrange
     const treeDefinition = new TreeDefinition(
-        "oak"
+        "oak",
+        "Oak"
     );
     const playerState = new PlayerState();
 
