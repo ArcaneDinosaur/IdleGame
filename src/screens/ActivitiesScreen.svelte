@@ -1,41 +1,63 @@
 <script lang="ts">
-    import { startWoodcutting } from '../domain/activities/woodcutting/startWoodcutting';
+    import { startWoodcutting }
+        from '../domain/activities/woodcutting/startWoodcutting';
     import type { TreeDefinition }
         from '../domain/activities/woodcutting/TreeDefinition';
+    import type { WoodcuttingAction }
+        from '../domain/activities/woodcutting/WoodcuttingAction';
+    import type { WoodcuttingLocationDefinition }
+        from '../domain/activities/woodcutting/WoodcuttingLocationDefinition';
     import type { PlayerState } from '../domain/PlayerState';
 
     type Props = {
         treeDefinitions?: TreeDefinition[];
+        woodcuttingLocationDefinitions?:
+            WoodcuttingLocationDefinition[];
         playerState: PlayerState;
     };
 
     let {
         treeDefinitions = [],
+        woodcuttingLocationDefinitions = [],
         playerState
     }: Props = $props();
 
+    let activeWoodcuttingAction: WoodcuttingAction | undefined =
+        $state(undefined);
+
+    $effect(() => {
+        activeWoodcuttingAction =
+            playerState.activeWoodcuttingAction;
+    });
+
     let activeTreeDefinition = $derived(
         treeDefinitions.find(td =>
-        td.id === playerState.activeWoodcuttingAction?.treeDefinitionId
+        td.id === activeWoodcuttingAction?.treeDefinitionId
     ));
 </script>
 
 <h1>Activities</h1>
 <h2>Woodcutting</h2>
+    {#each woodcuttingLocationDefinitions as woodcuttingLocationDefinition}
+        <h3>{woodcuttingLocationDefinition.name}</h3>
+    {/each}
     {#each treeDefinitions as treeDefinition}
         <h3>{treeDefinition.name}</h3>
-        <button onclick={() =>
-            startWoodcutting(
-                playerState,
-                treeDefinition
-            )}
+        <button
+            onclick={() => {
+                startWoodcutting(
+                    playerState,
+                    treeDefinition
+                );
+                
+                activeWoodcuttingAction = playerState.activeWoodcuttingAction;
+            }}
+
             disabled={
-                playerState.activeWoodcuttingAction?.treeDefinitionId
+                activeWoodcuttingAction?.treeDefinitionId
                     === treeDefinition.id
             }
-        >
-            Start Cutting
-        </button>
+        >Start Cutting</button>
     {/each}
     {#if activeTreeDefinition}
         <h3>Cutting {activeTreeDefinition.name}</h3>

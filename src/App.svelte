@@ -5,13 +5,22 @@
     import AppNavigation from './components/AppNavigation.svelte';
     import type { Screen } from './types/Screen';
     import type { TreeDefinition } from './domain/activities/woodcutting/TreeDefinition';
+    import type { WoodcuttingLocationDefinition }
+        from './domain/activities/woodcutting/WoodcuttingLocationDefinition';
     import { PlayerState } from './domain/PlayerState';
 
     let selectedScreen: Screen = $state("activities");
+    
     const treeDefinitions: TreeDefinition[] = [
         {
             id: "oak",
             name: "Oak"
+        }
+    ];
+    const woodcuttingLocationDefinitions: WoodcuttingLocationDefinition[] = [
+        {
+            id: "forest",
+            name: "Forest"
         }
     ];
     const playerState: PlayerState = $state(new PlayerState());
@@ -22,6 +31,7 @@
         {#if selectedScreen === "activities"}
             <ActivitiesScreen
                 treeDefinitions={treeDefinitions}
+                woodcuttingLocationDefinitions={woodcuttingLocationDefinitions}
                 playerState={playerState} />
         {:else if selectedScreen === "guild"}
             <GuildScreen />
