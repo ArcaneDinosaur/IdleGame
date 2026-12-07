@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { render, screen } from '@testing-library/svelte'
+import { act, render, screen } from '@testing-library/svelte'
 import userEvent from '@testing-library/user-event'
 import App from './App.svelte'
 
@@ -210,3 +210,48 @@ test("App_whenGuildNavigationIsSelected_updatesSelectedNavigationState", async (
         "aria-pressed", "true"
     );
 });
+
+test(
+    "App_whenReturningToActivities_preservesSelectedWoodcuttingLocation",
+    async () => {
+        // Arrange
+        const user = userEvent.setup();
+        render(App);
+
+        // Act
+
+        const activitiesButton = screen.getByRole(
+            "button",
+            { name: "Activities" }
+        );
+
+        const forestButton = screen.getByRole(
+            "button",
+            { name: "Forest" }
+        );
+
+        const guildButton = screen.getByRole(
+            "button",
+            { name: "Guild" }
+        );
+
+        await user.click(forestButton);
+        expect(
+            screen.getByRole(
+                "heading",
+                { name: "Oak" }
+            )
+        ).toBeInTheDocument();
+
+        await user.click(guildButton);
+        await user.click(activitiesButton);
+
+        // Assert
+        expect(
+            screen.getByRole(
+                "heading",
+                { name: "Oak" }
+            )
+        ).toBeInTheDocument();
+    }
+);

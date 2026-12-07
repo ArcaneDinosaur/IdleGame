@@ -10,11 +10,14 @@
     import { PlayerState } from './domain/PlayerState';
 
     let selectedScreen: Screen = $state("activities");
-    
+    let selectedWoodcuttingLocationId: string | undefined =
+        $state(undefined);
+
     const treeDefinitions: TreeDefinition[] = [
         {
             id: "oak",
-            name: "Oak"
+            name: "Oak",
+            locationId: "forest"
         }
     ];
     const woodcuttingLocationDefinitions: WoodcuttingLocationDefinition[] = [
@@ -32,7 +35,12 @@
             <ActivitiesScreen
                 treeDefinitions={treeDefinitions}
                 woodcuttingLocationDefinitions={woodcuttingLocationDefinitions}
-                playerState={playerState} />
+                playerState={playerState}
+                selectedWoodcuttingLocationId={selectedWoodcuttingLocationId}
+                onSelectWoodcuttingLocation={
+                    (locationId) =>
+                        selectedWoodcuttingLocationId = locationId
+                } />
         {:else if selectedScreen === "guild"}
             <GuildScreen />
         {:else if selectedScreen === "quests"}
