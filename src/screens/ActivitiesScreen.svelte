@@ -84,7 +84,11 @@
                 );
                 
                 activeWoodcuttingAction = playerState.activeWoodcuttingAction;
-            }}>Cut Tree</button>
+            }}
+            disabled={
+                activeWoodcuttingAction?.treeDefinitionId ===
+                    selectedTreeDefinition.id
+            }>Cut Tree</button>
     {/if}
     {#if activeTreeDefinition}
         <h3>Cutting {activeTreeDefinition.name}</h3>

@@ -333,6 +333,47 @@ test("ActivitiesScreen_whenForestTreeIsVisible_doesNotShowStartCuttingButton",
     ).not.toBeInTheDocument();
 });
 
+test("ActivitiesScreen_whenSelectedTreeIsBeingCut_disablesCutTreeButton",
+    () => {
+    // Arrange
+    const locationDefinition = new WoodcuttingLocationDefinition(
+        "forest",
+        "Forest"
+    );
+    const treeDefinition = getTreeDefinition(
+        "oak",
+        "Oak",
+        "forest"
+    );
+    const playerState = new PlayerState();
+
+    startWoodcutting(
+        playerState,
+        treeDefinition
+    );
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        woodcuttingLocationDefinitions: [locationDefinition],
+        playerState: playerState,
+        selectedWoodcuttingLocationId: "forest",
+        selectedWoodcuttingTreeId: "oak",
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    const cutTreeButton = screen.getByRole(
+        "button",
+        { name: "Cut Tree" }
+    );
+
+    expect(
+        cutTreeButton
+    ).toBeDisabled();
+});
+
 
 
 
