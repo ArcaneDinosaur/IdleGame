@@ -39,6 +39,7 @@
                 woodcuttingLocationDefinitions={woodcuttingLocationDefinitions}
                 playerState={playerState}
                 selectedWoodcuttingLocationId={selectedWoodcuttingLocationId}
+                selectedWoodcuttingTreeId={selectedWoodcuttingTreeId}
                 onSelectWoodcuttingLocation={
                     (locationId) =>
                         selectedWoodcuttingLocationId = locationId

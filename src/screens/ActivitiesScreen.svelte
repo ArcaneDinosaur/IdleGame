@@ -15,6 +15,7 @@
             WoodcuttingLocationDefinition[];
         playerState: PlayerState;
         selectedWoodcuttingLocationId: string | undefined;
+        selectedWoodcuttingTreeId: string | undefined;
         onSelectWoodcuttingLocation: (locationId: string) => void;
         onSelectWoodcuttingTree: (treeId: string) => void;
     };
@@ -24,6 +25,7 @@
         woodcuttingLocationDefinitions = [],
         playerState,
         selectedWoodcuttingLocationId,
+        selectedWoodcuttingTreeId,
         onSelectWoodcuttingLocation,
         onSelectWoodcuttingTree
     }: Props = $props();
@@ -35,6 +37,11 @@
         activeWoodcuttingAction =
             playerState.activeWoodcuttingAction;
     });
+
+    let selectedTreeDefinition = $derived(
+        treeDefinitions.find(td =>
+            td.id === selectedWoodcuttingTreeId
+    ));
 
     let activeTreeDefinition = $derived(
         treeDefinitions.find(td =>
@@ -67,22 +74,18 @@
         }}>
             {treeDefinition.name}
         </button>
+    {/each}
+    {#if selectedTreeDefinition}
         <button
             onclick={() => {
                 startWoodcutting(
                     playerState,
-                    treeDefinition
+                    selectedTreeDefinition
                 );
                 
                 activeWoodcuttingAction = playerState.activeWoodcuttingAction;
-            }}
-
-            disabled={
-                activeWoodcuttingAction?.treeDefinitionId
-                    === treeDefinition.id
-            }
-        >Start Cutting</button>
-    {/each}
+            }}>Cut Tree</button>
+    {/if}
     {#if activeTreeDefinition}
         <h3>Cutting {activeTreeDefinition.name}</h3>
     {/if}
