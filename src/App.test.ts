@@ -238,7 +238,7 @@ test(
         await user.click(forestButton);
         expect(
             screen.getByRole(
-                "heading",
+                "button",
                 { name: "Oak" }
             )
         ).toBeInTheDocument();
@@ -249,7 +249,7 @@ test(
         // Assert
         expect(
             screen.getByRole(
-                "heading",
+                "button",
                 { name: "Oak" }
             )
         ).toBeInTheDocument();

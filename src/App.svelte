@@ -12,6 +12,8 @@
     let selectedScreen: Screen = $state("activities");
     let selectedWoodcuttingLocationId: string | undefined =
         $state(undefined);
+    let selectedWoodcuttingTreeId: string | undefined =
+        $state(undefined);
 
     const treeDefinitions: TreeDefinition[] = [
         {
@@ -40,6 +42,10 @@
                 onSelectWoodcuttingLocation={
                     (locationId) =>
                         selectedWoodcuttingLocationId = locationId
+                }
+                onSelectWoodcuttingTree={
+                    (treeId) =>
+                        selectedWoodcuttingTreeId = treeId
                 } />
         {:else if selectedScreen === "guild"}
             <GuildScreen />

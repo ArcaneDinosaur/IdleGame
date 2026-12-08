@@ -16,6 +16,7 @@
         playerState: PlayerState;
         selectedWoodcuttingLocationId: string | undefined;
         onSelectWoodcuttingLocation: (locationId: string) => void;
+        onSelectWoodcuttingTree: (treeId: string) => void;
     };
 
     let {
@@ -23,7 +24,8 @@
         woodcuttingLocationDefinitions = [],
         playerState,
         selectedWoodcuttingLocationId,
-        onSelectWoodcuttingLocation
+        onSelectWoodcuttingLocation,
+        onSelectWoodcuttingTree
     }: Props = $props();
 
     let activeWoodcuttingAction: WoodcuttingAction | undefined =
@@ -58,7 +60,13 @@
         </button>
     {/each}
     {#each visibleTreeDefinitions as treeDefinition}
-        <h3>{treeDefinition.name}</h3>
+        <button onclick={() => {
+            onSelectWoodcuttingTree(
+                treeDefinition.id
+            );
+        }}>
+            {treeDefinition.name}
+        </button>
         <button
             onclick={() => {
                 startWoodcutting(

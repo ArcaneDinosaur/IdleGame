@@ -17,8 +17,8 @@ test("ActivitiesScreen_whenLoaded_showsWoodcuttingActivity", () => {
     render(ActivitiesScreen, {
         playerState: playerState,
         selectedWoodcuttingLocationId: undefined,
-        onSelectWoodcuttingLocation: () => {}
-
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
@@ -46,7 +46,8 @@ test("ActivitiesScreen_whenForestIsSelected_showsStartButtonForForestTree",
         woodcuttingLocationDefinitions: [locationDefinition],
         playerState: playerState,
         selectedWoodcuttingLocationId: "forest",
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
@@ -74,7 +75,8 @@ test("ActivitiesScreen_whenForestTreeIsStarted_startsWoodcutting", async () => {
         woodcuttingLocationDefinitions: [locationDefinition],
         playerState: playerState,
         selectedWoodcuttingLocationId: "forest",
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     const startButton = screen.getByRole(
@@ -102,7 +104,8 @@ test("ActivitiesScreen_whenWoodcuttingIsActive_showsActiveTree", () => {
         treeDefinitions: [treeDefinition],
         playerState: playerState,
         selectedWoodcuttingLocationId: undefined,
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
@@ -132,7 +135,8 @@ test("ActivitiesScreen_whenForestTreeIsBeingCut_disablesStartButton",
         woodcuttingLocationDefinitions: [locationDefinition],
         playerState: playerState,
         selectedWoodcuttingLocationId: "forest",
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
@@ -159,7 +163,8 @@ test("ActivitiesScreen_whenForestTreeIsStarted_showsActiveTree",
         woodcuttingLocationDefinitions: [locationDefinition],
         playerState: playerState,
         selectedWoodcuttingLocationId: "forest",
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Act
@@ -192,7 +197,8 @@ test("ActivitiesScreen_whenWoodcuttingLocationIsAvailable_showsLocationButton", 
         woodcuttingLocationDefinitions: [locationDefinition],
         playerState: new PlayerState(),
         selectedWoodcuttingLocationId: undefined,
-        onSelectWoodcuttingLocation: () => {}
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
@@ -221,7 +227,8 @@ test("ActivitiesScreen_whenForestIsClicked_requestsForestSelection",
         selectedWoodcuttingLocationId: undefined,
         onSelectWoodcuttingLocation: (locationId) => {
             selectedLocationId = locationId
-        }
+        },
+        onSelectWoodcuttingTree: () => {}
     });
 
     // Act
@@ -236,6 +243,69 @@ test("ActivitiesScreen_whenForestIsClicked_requestsForestSelection",
     expect(
         selectedLocationId
     ).toBe(locationDefinition.id);
+});
+
+test("ActivitiesScreen_whenForestIsSelected_showsForestTreeButton", () => {
+    //Arrange
+    const locationDefinition = new WoodcuttingLocationDefinition(
+        "forest",
+        "Forest"
+    );
+    const treeDefinition = getTreeDefinition("oak", "Oak", "forest");
+    const playerState = new PlayerState();
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        woodcuttingLocationDefinitions: [locationDefinition],
+        playerState: playerState,
+        selectedWoodcuttingLocationId: "forest",
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    expect(
+        screen.getByRole(
+            "button",
+            { name: "Oak" }
+        )
+    ).toBeInTheDocument();
+});
+
+test("ActivitiesScreen_whenOakIsClicked_requestsOakSelection", async () => {
+    const locationDefinition = new WoodcuttingLocationDefinition(
+        "forest",
+        "Forest"
+    );
+    const treeDefinition = getTreeDefinition("oak", "Oak", "forest");
+    const playerState = new PlayerState();
+    const user = userEvent.setup();
+    let selectedTreeId: string | undefined;
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        woodcuttingLocationDefinitions: [locationDefinition],
+        playerState: playerState,
+        selectedWoodcuttingLocationId: "forest",
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: (treeId) => {
+            selectedTreeId = treeId;
+        }
+    });
+
+    const treeButton = screen.getByRole(
+        "button",
+        { name: "Oak" }
+    );
+
+    await user.click(treeButton);
+
+    // Assert
+    expect(
+        selectedTreeId
+    ).toBe(treeDefinition.id);
 });
 
 
