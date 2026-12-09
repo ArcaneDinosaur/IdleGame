@@ -5,4 +5,5 @@ export class PlayerState {
     activeQuests: QuestInstance[] = [];
     completedQuests: QuestInstance[] = [];
     activeWoodcuttingAction: WoodcuttingAction | undefined;
+    woodcuttingLevel: number = 1;
 }

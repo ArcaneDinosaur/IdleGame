@@ -71,7 +71,9 @@
             onSelectWoodcuttingTree(
                 treeDefinition.id
             );
-        }}>
+        }}
+        disabled={playerState.woodcuttingLevel < treeDefinition.requiredWoodcuttingLevel}
+        >
             {treeDefinition.name}
         </button>
     {/each}

@@ -454,6 +454,91 @@ test("ActivitiesScreen_whenSelectedTreeIsNotBeingCut_enablesCutTreeButton",
     ).not.toBeDisabled();
 });
 
+test("ActivitiesScreen_whenTreeRequiresHigherWoodcuttingLevel_disablesTreeButton",
+    () => {
+    // Arrange
+    const locationDefinition = new WoodcuttingLocationDefinition(
+        "forest",
+        "Forest"
+    );
+
+    const treeDefinition = getTreeDefinition(
+        // Create a tree whose required Woodcutting level
+        // is higher than the player's starting level.
+        "birch",
+        "Birch",
+        "forest",
+        2
+    );
+
+    const playerState = new PlayerState();
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        woodcuttingLocationDefinitions: [locationDefinition],
+        playerState: playerState,
+        selectedWoodcuttingLocationId: "forest",
+        selectedWoodcuttingTreeId: undefined,
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    // NEW:
+    // Find the tree's button and prove it is disabled.
+    const treeButton = screen.getByRole(
+        "button",
+        { name: "Birch" }
+    );
+
+    expect(
+        treeButton
+    ).toBeDisabled();
+});
+
+test("ActivitiesScreen_whenWoodcuttingLevelMeetsTreeRequirement_enablesTreeButton",
+    () => {
+    // Arrange
+    const locationDefinition = new WoodcuttingLocationDefinition(
+        "forest",
+        "Forest"
+    );
+
+    const treeDefinition = getTreeDefinition(
+        // Create a tree whose required Woodcutting level
+        // exactly matches the player's Woodcutting level.
+        "oak",
+        "Oak",
+        "forest",
+        1
+    );
+
+    const playerState = new PlayerState();
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        woodcuttingLocationDefinitions: [locationDefinition],
+        playerState: playerState,
+        selectedWoodcuttingLocationId: "forest",
+        selectedWoodcuttingTreeId: undefined,
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    // Find the tree button and prove it is enabled.
+    const treeButton = screen.getByRole(
+        "button",
+        { name: "Oak" }
+    );
+
+    expect(
+        treeButton
+    ).toBeEnabled();
+});
+
 
 
 
