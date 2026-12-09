@@ -19,7 +19,8 @@
         {
             id: "oak",
             name: "Oak",
-            locationId: "forest"
+            locationId: "forest",
+            requiredWoodcuttingLevel: 1
         }
     ];
     const woodcuttingLocationDefinitions: WoodcuttingLocationDefinition[] = [

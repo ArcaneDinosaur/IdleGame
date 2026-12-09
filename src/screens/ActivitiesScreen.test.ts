@@ -418,8 +418,10 @@ test("ActivitiesScreen_whenSelectedTreeIsNotBeingCut_enablesCutTreeButton",
     );
 
     const selectedTreeDefinition = getTreeDefinition(
-        // NEW:
-        // Give this tree a different identity from Oak.
+        "maple",
+        "Maple",
+        "forest",
+        10
     );
 
     const playerState = new PlayerState();
@@ -436,21 +438,20 @@ test("ActivitiesScreen_whenSelectedTreeIsNotBeingCut_enablesCutTreeButton",
             selectedTreeDefinition
         ],
         playerState: playerState,
-
-        // NEW:
-        // Which location/tree IDs represent what
-        // the player is currently browsing?
-
-        selectedWoodcuttingLocationId: /* ??? */,
-        selectedWoodcuttingTreeId: /* ??? */,
+        selectedWoodcuttingLocationId: "forest",
+        selectedWoodcuttingTreeId: "maple",
 
         onSelectWoodcuttingLocation: () => {},
         onSelectWoodcuttingTree: () => {}
     });
 
     // Assert
-    // NEW:
-    // Find Cut Tree and prove it is enabled.
+    expect(
+        screen.getByRole(
+            "button",
+            { name: "Cut Tree" }
+        )
+    ).not.toBeDisabled();
 });
 
 
@@ -463,11 +464,13 @@ test("ActivitiesScreen_whenSelectedTreeIsNotBeingCut_enablesCutTreeButton",
 function getTreeDefinition(
     treeId: string,
     treeName: string,
-    location: string
+    location: string,
+    requiredWoodcuttingLevel: number = 1
 ): TreeDefinition {
     return new TreeDefinition(
         treeId,
         treeName,
-        location
+        location,
+        requiredWoodcuttingLevel
     );
 }
