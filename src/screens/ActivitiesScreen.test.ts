@@ -374,6 +374,85 @@ test("ActivitiesScreen_whenSelectedTreeIsBeingCut_disablesCutTreeButton",
     ).toBeDisabled();
 });
 
+test("ActivitiesScreen_whenDifferentLocationIsSelected_keepsActiveWoodcutting",
+    () => {
+    // Arrange
+    const treeDefinition = getTreeDefinition(
+        "oak",
+        "Oak",
+        "forest"
+    );
+    const playerState = new PlayerState();
+
+    startWoodcutting(
+        playerState,
+        treeDefinition
+    );
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [treeDefinition],
+        playerState: playerState,
+
+        // Simulate the UI browsing a different location.
+        selectedWoodcuttingLocationId: "mountains",
+
+        selectedWoodcuttingTreeId: undefined,
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    expect(
+        playerState.activeWoodcuttingAction?.treeDefinitionId
+    ).toBe(treeDefinition.id);
+});
+
+test("ActivitiesScreen_whenSelectedTreeIsNotBeingCut_enablesCutTreeButton",
+    () => {
+    // Arrange
+    const activeTreeDefinition = getTreeDefinition(
+        "oak",
+        "Oak",
+        "forest"
+    );
+
+    const selectedTreeDefinition = getTreeDefinition(
+        // NEW:
+        // Give this tree a different identity from Oak.
+    );
+
+    const playerState = new PlayerState();
+
+    startWoodcutting(
+        playerState,
+        activeTreeDefinition
+    );
+
+    // Act
+    render(ActivitiesScreen, {
+        treeDefinitions: [
+            activeTreeDefinition,
+            selectedTreeDefinition
+        ],
+        playerState: playerState,
+
+        // NEW:
+        // Which location/tree IDs represent what
+        // the player is currently browsing?
+
+        selectedWoodcuttingLocationId: /* ??? */,
+        selectedWoodcuttingTreeId: /* ??? */,
+
+        onSelectWoodcuttingLocation: () => {},
+        onSelectWoodcuttingTree: () => {}
+    });
+
+    // Assert
+    // NEW:
+    // Find Cut Tree and prove it is enabled.
+});
+
 
 
 
