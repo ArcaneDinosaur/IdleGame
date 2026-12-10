@@ -6,6 +6,12 @@ export function startWoodcutting(
     playerState: PlayerState,
     treeDefinition: TreeDefinition
 ): void {
+    if (playerState.woodcuttingLevel <
+        treeDefinition.requiredWoodcuttingLevel)
+    {
+        return;
+    }
+
     const woodcuttingAction = new WoodcuttingAction(
         treeDefinition.id
     );

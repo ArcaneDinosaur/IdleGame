@@ -28,4 +28,32 @@ test("startWoodcutting_whenTreeIsAvailable_createsActiveAction",
     // Assert
     expect(activeAction.treeDefinitionId)
         .toBe(treeDefinition.id);
-})
+});
+
+test("startWoodcutting_whenTreeIsLocked_doesNotCreateActiveAction",
+    () => {
+    // Arrange
+    const treeDefinition = new TreeDefinition(
+        "maple",
+        "Maple",
+        "forest",
+
+        // Choose a required level higher than the
+        // player's starting Woodcutting level.
+        2
+    );
+
+    const playerState = new PlayerState();
+
+    // Act
+    startWoodcutting(
+        playerState,
+        treeDefinition
+    );
+
+    // Assert
+    // Prove that no active Woodcutting action was created.
+    expect(
+        playerState.activeWoodcuttingAction
+    ).toBeUndefined();
+});
