@@ -33,3 +33,33 @@ test("addResource_whenResourceIsNotOwned_createsResourceState", () => {
         resourceState.amount
     ).toBe(10);
 });
+
+test("addResource_whenResourceIsAlreadyOwned_increasesExistingAmount",
+    () => {
+    // Arrange
+    const playerState = new PlayerState();
+
+    addResource(
+        playerState,
+        "guild-supplies",
+        10
+    );
+
+    // Act
+    addResource(
+        playerState,
+        "guild-supplies",
+        // NEW:
+        // Add some more Guild Supplies.
+    );
+
+    // Assert
+    // NEW:
+    // Prove we still have only one ResourceState.
+
+    const resourceState = playerState.resources[0];
+
+    // NEW:
+    // Prove the existing state's amount is now
+    // the original amount + the newly added amount.
+});

@@ -8,9 +8,9 @@ export function addResource(
 ): void {
     const resourceState = new ResourceState (
         resourceDefinitionId
-    )
+    );
     
-    resourceState.amount += amount
+    resourceState.amount += amount;
 
-    playerState.resources.push(resourceState)
+    playerState.resources.push(resourceState);
 }
