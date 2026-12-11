@@ -6,11 +6,18 @@ export function addResource(
     resourceDefinitionId: string,
     amount: number
 ): void {
-    const resourceState = new ResourceState (
-        resourceDefinitionId
-    );
-    
-    resourceState.amount += amount;
+    let resource = 
+        playerState.resources.find(
+            r => r.resourceDefinitionId === resourceDefinitionId);
 
-    playerState.resources.push(resourceState);
+    if (!resource) {
+        resource = new ResourceState (
+            resourceDefinitionId
+        );
+        
+        playerState.resources.push(resource);
+    }
+    
+    resource.amount += amount;
+    resource.totalEarned += amount;
 }
