@@ -10,6 +10,7 @@ import type { QuestInstance } from "./QuestInstance";
 import { CapabilityRequirementDefinition } from "./CapabilityRequirementDefinition";
 import { calculateCapability } from "../adventurers/calculateCapability";
 import { QuestOutcome } from "./QuestOutcome";
+import type { ClaimableReward } from "./ClaimableReward";
 
 test("completeQuest_whenQuestIsNotReady_throwsError", () => {
     // Arrange
@@ -192,7 +193,8 @@ function setupArrange(
             0.5,
             0.25
         ),
-    capabilityRequirements: CapabilityRequirementDefinition[] = []
+    capabilityRequirements: CapabilityRequirementDefinition[] = [],
+    claimableRewards: ClaimableReward[] = []
 ): ArrangeObject {        
     const participants = [];
     for (let i = 0; i < adventurers; i++) { 
@@ -209,7 +211,8 @@ function setupArrange(
     const questDefinition = new QuestDefinition(
         crypto.randomUUID(),
         questDurationMs,
-        capabilityRequirements
+        capabilityRequirements,
+        claimableRewards
     );
     
     const playerState = new PlayerState();

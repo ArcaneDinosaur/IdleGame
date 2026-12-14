@@ -6,13 +6,15 @@ import type { CapabilityDefinition } from "../adventurers/CapabilityDefinition";
 import { calculateCapability } from "../adventurers/calculateCapability";
 import { CapabilitySnapshot } from "./CapabilitySnapshot";
 import { CapabilityRequirementDefinition } from "./CapabilityRequirementDefinition";
+import { ClaimableReward } from "./ClaimableReward";
 
 export function startQuest(
     adventurers: Adventurer[],
     questDefinition: QuestDefinition,
     playerState: PlayerState,
     capabilityDefinitions: CapabilityDefinition[],
-    currentTime: number): void {
+    currentTime: number
+): void {
 
     // Check for duplicate adventurers
     const adventurerIds = adventurers.map(a => a.id);
@@ -55,13 +57,26 @@ export function startQuest(
 
     const completesAt = currentTime + questDefinition.durationMs;
 
+    const rewardSnapshots = new Array<ClaimableReward>();
+        for (const reward of questDefinition.claimableRewards) {
+            const claimableReward = new ClaimableReward(
+                reward.id,
+                reward.amount,
+                reward.type
+            )
+
+            rewardSnapshots.push(claimableReward);
+        }
+
     const activeQuest = new QuestInstance(
+        crypto.randomUUID(),
         questDefinition.id,
         adventurerIds,
         requirements,
         snapshots,
         currentTime,
-        completesAt
+        completesAt,
+        rewardSnapshots
     );
 
     playerState.activeQuests.push(activeQuest);
