@@ -3,16 +3,14 @@ import type { AdventurerStats } from "./AdventurerStats";
 export class Adventurer {
     id: string;
     stats: AdventurerStats;
-    level: number;
+    level: number = 1;
 
     constructor(
         id: string,
         stats: AdventurerStats,
-        level: number = 1
     ) {
         
         this.id = id;
         this.stats = stats;
-        this.level = level;
     }
 }
