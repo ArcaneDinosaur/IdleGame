@@ -8,5 +8,13 @@ export function addAdventurerExperience (
 ): void {
     adventurer.totalExperience += experience;
     
-    if ()
+    for (const milestone of progression.levelMilestones) {
+        if (adventurer.totalExperience >= milestone.totalExperienceRequired) {
+            if (milestone.targetLevel > adventurer.level) {
+                adventurer.level = milestone.targetLevel;
+            }
+        } else {
+            break;
+        }
+    }
 }
