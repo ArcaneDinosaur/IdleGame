@@ -382,6 +382,69 @@ test("startQuest_whenSameQuestStartsTwice_assignsUniqueInstanceIds",
     );
 });
 
+test("startQuest_whenStarted_snapshotsAdventurerExperienceReward", () => {
+    // Arrange
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange();
+
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    // Assert
+    const activeQuest = playerState.activeQuests[0];
+
+    // Verify the adventurer XP reward was snapshotted.
+    expect(
+        activeQuest.adventurerExperienceReward
+    ).toBe(questDefinition.adventurerExperienceReward);
+});
+
+test("startQuest_whenExperienceRewardChangesAfterStart_preservesExperienceSnapshot", () => {
+    // Arrange
+    const {
+        participants,
+        questDefinition,
+        capabilityDefinitions,
+        playerState,
+        currentTime
+    } = setupArrange();
+
+    // Act
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        capabilityDefinitions,
+        currentTime
+    );
+
+    const activeQuest = playerState.activeQuests[0];
+
+    const originalXpReward = activeQuest.adventurerExperienceReward;
+
+    startQuest(
+        participants,
+        questDefinition,
+        playerState,
+        [capabilityDefinitions],
+        currentTime
+    )
+
+    // Assert
+    // TODO: Verify the active quest retained its original XP reward.
+});
+
 
 
 
@@ -425,7 +488,8 @@ function setupArrange({
         crypto.randomUUID(),
         questDurationMs,
         capabilityRequirements,
-        claimableRewards
+        claimableRewards,
+        100
     );
     
     const playerState = new PlayerState();

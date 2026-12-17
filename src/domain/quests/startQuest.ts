@@ -67,7 +67,8 @@ export function startQuest(
 
             rewardSnapshots.push(claimableReward);
         }
-
+    const adventurerExperienceReward = questDefinition.adventurerExperienceReward;
+    
     const activeQuest = new QuestInstance(
         crypto.randomUUID(),
         questDefinition.id,
@@ -76,7 +77,8 @@ export function startQuest(
         snapshots,
         currentTime,
         completesAt,
-        rewardSnapshots
+        rewardSnapshots,
+        adventurerExperienceReward
     );
 
     playerState.activeQuests.push(activeQuest);

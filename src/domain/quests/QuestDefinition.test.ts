@@ -18,7 +18,8 @@ test("QuestDefinition_whenCreated_retainsClaimableRewards", () => {
         [],
 
         // Supply the quest's claimable rewards.
-        [reward]
+        [reward],
+        0
     );
 
     // Assert
@@ -26,4 +27,23 @@ test("QuestDefinition_whenCreated_retainsClaimableRewards", () => {
     expect(
         questDefinition.claimableRewards
     ).toContain(reward);
+});
+
+test("QuestDefinition_whenCreated_retainsAdventurerExperience", () => {
+    // Arrange
+    const adventurerExperience = 100;
+
+    // Act
+    const definition = new QuestDefinition(
+        "clear-the-cellar",
+        300000,
+        [],
+        [],
+        adventurerExperience
+    );
+
+    // Assert
+    expect(
+        definition.adventurerExperienceReward
+    ).toBe(100);
 });

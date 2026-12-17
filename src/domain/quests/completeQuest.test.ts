@@ -212,7 +212,8 @@ function setupArrange(
         crypto.randomUUID(),
         questDurationMs,
         capabilityRequirements,
-        claimableRewards
+        claimableRewards,
+        0
     );
     
     const playerState = new PlayerState();

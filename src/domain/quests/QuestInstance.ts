@@ -14,6 +14,7 @@ export class QuestInstance {
     questOutcome: QuestOutcome | undefined;
     claimableRewards: ClaimableReward[];
     rewardsClaimed: boolean = false;
+    adventurerExperienceReward: number;
 
     constructor(
         id: string,
@@ -23,7 +24,8 @@ export class QuestInstance {
         capabilitySnapshots: CapabilitySnapshot[],
         startedAt: number,
         completesAt: number,
-        claimableRewards: ClaimableReward[]
+        claimableRewards: ClaimableReward[],
+        adventurerExperienceReward: number
     ) {
         this.id = id;
         this.questDefinitionId = questDefinitionId;
@@ -33,5 +35,6 @@ export class QuestInstance {
         this.startedAt = startedAt;
         this.completesAt = completesAt;
         this.claimableRewards = claimableRewards;
+        this.adventurerExperienceReward = adventurerExperienceReward;
     }
 }

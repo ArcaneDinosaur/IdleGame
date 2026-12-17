@@ -26,7 +26,8 @@ test("claimQuestRewards_whenSuccessfulQuestHasResourceReward_addsResource",
         [],
         0,
         0,
-        [reward]
+        [reward],
+        0
     );
 
     completedQuest.questOutcome = QuestOutcome.Success;
@@ -103,7 +104,8 @@ test("claimQuestRewards_whenQuestFailed_throwsWithoutGrantingRewards",
         [],
         0,
         0,
-        [reward]
+        [reward],
+        0
     );
 
     completedQuest.questOutcome = QuestOutcome.Failure;
@@ -147,7 +149,8 @@ test("claimQuestRewards_whenClaimSucceeds_marksRewardsClaimed", () => {
         [],
         0,
         0,
-        [reward]
+        [reward],
+        0
     );
 
     completedQuest.questOutcome = QuestOutcome.Success;
@@ -193,7 +196,8 @@ test("claimQuestRewards_whenRewardsAlreadyClaimed_throwsWithoutGrantingAgain", (
         [],
         0,
         0,
-        [reward]
+        [reward],
+        0
     );
 
     completedQuest.questOutcome = QuestOutcome.Success;
@@ -246,7 +250,8 @@ test("claimQuestRewards_whenQuestOutcomeIsUnset_throwsWithoutGrantingRewards",
         [],
         0,
         0,
-        [reward]
+        [reward],
+        0
     );
 
     // Deliberately do NOT set questOutcome.
