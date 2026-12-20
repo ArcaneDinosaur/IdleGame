@@ -168,7 +168,11 @@ test ("completeQuest_whenCapabilityRequirementIsNotMet_setsOutcomeToFailure", ()
 
     // Assert
     expect(playerState.completedQuests[0].questOutcome).toBe(QuestOutcome.Failure);
-})
+});
+
+test("completeQuest_whenQuestSucceeds_awardsExperienceToParticipant", () => {
+    
+});
 
 
 

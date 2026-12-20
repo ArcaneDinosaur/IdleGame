@@ -420,6 +420,8 @@ test("startQuest_whenExperienceRewardChangesAfterStart_preservesExperienceSnapsh
         currentTime
     } = setupArrange();
 
+    const originalXpReward = questDefinition.adventurerExperienceReward;
+
     // Act
     startQuest(
         participants,
@@ -428,21 +430,14 @@ test("startQuest_whenExperienceRewardChangesAfterStart_preservesExperienceSnapsh
         capabilityDefinitions,
         currentTime
     );
-
+    
     const activeQuest = playerState.activeQuests[0];
-
-    const originalXpReward = activeQuest.adventurerExperienceReward;
-
-    startQuest(
-        participants,
-        questDefinition,
-        playerState,
-        [capabilityDefinitions],
-        currentTime
-    )
+    questDefinition.adventurerExperienceReward = 200;
 
     // Assert
-    // TODO: Verify the active quest retained its original XP reward.
+    expect(
+        activeQuest.adventurerExperienceReward
+    ).toBe(originalXpReward);
 });
 
 
