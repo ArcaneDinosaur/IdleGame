@@ -1,3 +1,4 @@
+import type { AdventurerProgressionDefinition } from "../adventurers/AdventurerProgressionDefinition";
 import type { PlayerState } from "../PlayerState";
 import type { QuestInstance } from "./QuestInstance";
 import { QuestOutcome } from "./QuestOutcome";
@@ -5,7 +6,8 @@ import { QuestOutcome } from "./QuestOutcome";
 export function completeQuest(
     playerState: PlayerState,
     activeQuest: QuestInstance,
-    currentTime: number
+    currentTime: number,
+    progression: AdventurerProgressionDefinition
 ): void {
     if (!playerState.activeQuests.some(
         quest =>

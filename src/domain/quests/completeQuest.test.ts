@@ -11,6 +11,8 @@ import { CapabilityRequirementDefinition } from "./CapabilityRequirementDefiniti
 import { calculateCapability } from "../adventurers/calculateCapability";
 import { QuestOutcome } from "./QuestOutcome";
 import type { ClaimableReward } from "./ClaimableReward";
+import type { LevelMilestoneDefinition } from "../adventurers/LevelMilestoneDefinition";
+import { AdventurerProgressionDefinition } from "../adventurers/AdventurerProgressionDefinition";
 
 test("completeQuest_whenQuestIsNotReady_throwsError", () => {
     // Arrange
@@ -21,11 +23,14 @@ test("completeQuest_whenQuestIsNotReady_throwsError", () => {
 
     const earlyCompletionTime = activeQuest.completesAt - 1;
 
+    const progression = new AdventurerProgressionDefinition([]);
+
     // Act & Assert
     expect(() => completeQuest(
         playerState,
         activeQuest,
-        earlyCompletionTime
+        earlyCompletionTime,
+        progression
     )).toThrow(
         "Quest cannot be completed before its completion time."
     );
@@ -43,6 +48,8 @@ test("completeQuest_whenQuestIsNotActive_throwsError", () => {
 
     const completionTime = activeQuest.completesAt + 1;
 
+    const progression = new AdventurerProgressionDefinition([]);
+
     expect(playerState.activeQuests.length).toBe(0);
 
     // Act & Assert
@@ -50,7 +57,8 @@ test("completeQuest_whenQuestIsNotActive_throwsError", () => {
         completeQuest(
             playerState,
             activeQuest,
-            completionTime
+            completionTime,
+            progression
         )).toThrow(
             "Quest is not in the list of active quests"
         );
@@ -171,7 +179,35 @@ test ("completeQuest_whenCapabilityRequirementIsNotMet_setsOutcomeToFailure", ()
 });
 
 test("completeQuest_whenQuestSucceeds_awardsExperienceToParticipant", () => {
-    
+    // Arrange
+    const {
+        participants,
+        playerState,
+        activeQuest
+    } = setupArrange(
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        50
+    );
+
+    const adventurer = playerState.adventurers[0];
+    const totalXp = adventurer.totalExperience;
+    const completionTime = activeQuest.completesAt + 1;
+
+    // Act
+    completeQuest(
+        playerState,
+        activeQuest,
+        completionTime
+    );
+
+    // Assert
+    expect(
+        adventurer.totalExperience
+    ).toBe(totalXp + 50);
 });
 
 
@@ -198,7 +234,8 @@ function setupArrange(
             0.25
         ),
     capabilityRequirements: CapabilityRequirementDefinition[] = [],
-    claimableRewards: ClaimableReward[] = []
+    claimableRewards: ClaimableReward[] = [],
+    adventurerExperienceReward: number = 0
 ): ArrangeObject {        
     const participants = [];
     for (let i = 0; i < adventurers; i++) { 
@@ -217,10 +254,11 @@ function setupArrange(
         questDurationMs,
         capabilityRequirements,
         claimableRewards,
-        0
+        adventurerExperienceReward
     );
     
     const playerState = new PlayerState();
+    playerState.adventurers = participants;
         
     // 1. Construct specific date using components (Month is 0-indexed)
     const specificDate = new Date(2026, 10, 28, 14, 30, 0); // Nov 28, 2026, 14:30:00
