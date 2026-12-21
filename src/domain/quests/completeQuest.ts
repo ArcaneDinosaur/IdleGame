@@ -2,6 +2,7 @@ import type { AdventurerProgressionDefinition } from "../adventurers/AdventurerP
 import type { PlayerState } from "../PlayerState";
 import type { QuestInstance } from "./QuestInstance";
 import { QuestOutcome } from "./QuestOutcome";
+import { addAdventurerExperience } from "../adventurers/addAdventurerExperience";
 
 export function completeQuest(
     playerState: PlayerState,
@@ -40,6 +41,23 @@ export function completeQuest(
     activeQuest.questOutcome = allRequirementsMet
         ? QuestOutcome.Success
         : QuestOutcome.Failure ;
+
+    if (activeQuest.questOutcome === QuestOutcome.Success) {
+        for (const id of activeQuest.adventurerIds) {
+            const adventurer = playerState.adventurers.find(aId => aId.id === id);
+            if (!adventurer) {
+                throw new Error(
+                    `Quest adventurer ${id} was not found.`
+                );
+            }
+
+            addAdventurerExperience(
+                adventurer,
+                activeQuest.adventurerExperienceReward,
+                progression
+            );
+        }
+    }
 
     playerState.activeQuests =
         playerState.activeQuests.filter(

@@ -72,12 +72,14 @@ test("completeQuest_whenQuestIsReady_movesQuestToCompleted", () => {
     } = setupArrange(1);
 
     const completionTime = activeQuest.completesAt + 1;
+    const progression = new AdventurerProgressionDefinition([]);
 
     // Act
     completeQuest(
         playerState,
         activeQuest,
-        completionTime
+        completionTime,
+        progression
     );
 
     // Assert
@@ -121,11 +123,13 @@ test("completeQuest_whenCapabilityRequirementIsMet_setsOutcomeToSuccess", () => 
 
     // Act
     const currentTime = activeQuest.completesAt + 1;
+    const progression = new AdventurerProgressionDefinition([]);
 
     completeQuest(
         playerState,
         activeQuest,
-        currentTime
+        currentTime,
+        progression
     )
 
     // Assert
@@ -166,13 +170,15 @@ test ("completeQuest_whenCapabilityRequirementIsNotMet_setsOutcomeToFailure", ()
     );
 
     // Act
-    const completionTime = activeQuest.completesAt + 1;
+    const currentTime = activeQuest.completesAt + 1;
+    const progression = new AdventurerProgressionDefinition([]);
 
     completeQuest(
         playerState,
         activeQuest,
-        completionTime
-    );
+        currentTime,
+        progression
+    )
 
     // Assert
     expect(playerState.completedQuests[0].questOutcome).toBe(QuestOutcome.Failure);
@@ -181,7 +187,6 @@ test ("completeQuest_whenCapabilityRequirementIsNotMet_setsOutcomeToFailure", ()
 test("completeQuest_whenQuestSucceeds_awardsExperienceToParticipant", () => {
     // Arrange
     const {
-        participants,
         playerState,
         activeQuest
     } = setupArrange(
@@ -193,16 +198,18 @@ test("completeQuest_whenQuestSucceeds_awardsExperienceToParticipant", () => {
         50
     );
 
+    // Act
     const adventurer = playerState.adventurers[0];
     const totalXp = adventurer.totalExperience;
-    const completionTime = activeQuest.completesAt + 1;
+    const currentTime = activeQuest.completesAt + 1;
+    const progression = new AdventurerProgressionDefinition([]);
 
-    // Act
     completeQuest(
         playerState,
         activeQuest,
-        completionTime
-    );
+        currentTime,
+        progression
+    )
 
     // Assert
     expect(
